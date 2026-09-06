@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clarish Adlawan Villarin — Virtual Assistant</title>
+<meta name="description" content="General, Executive & Construction Virtual Assistant. Book an interview slot or view service packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F3EF;
+    --paper-alt:#E7EAE3;
+    --ink:#152520;
+    --ink-soft:#3F4E48;
+    --steel:#2B4C6F;
+    --steel-deep:#1E3652;
+    --amber:#DDA13A;
+    --line:#C7CDBF;
+    --card:#FBFBF9;
+    --stamp:#B5432F;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  a{color:inherit;}
+  h1,h2,h3{font-family:'Fraunces',serif; font-weight:600; letter-spacing:-0.01em; color:var(--ink);}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+
+  /* ===== Layout shell with binder tabs ===== */
+  .shell{display:flex; min-height:100vh;}
+  .binder{
+    width:64px;
+    flex-shrink:0;
+    background:var(--steel-deep);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:24px 0;
+    position:sticky;
+    top:0;
+    height:100vh;
+    z-index:50;
+  }
+  .binder-logo{
+    color:var(--paper);
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:20px;
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    margin-bottom:32px;
+    letter-spacing:0.05em;
+  }
+  .binder-tabs{display:flex; flex-direction:column; gap:6px; flex:1;}
+  .binder-tab{
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    color:rgba(241,243,239,0.55);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-decoration:none;
+    padding:14px 0;
+    border-left:2px solid transparent;
+    transition:color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .binder-tab:hover, .binder-tab.active{
+    color:var(--amber);
+    border-left-color:var(--amber);
+    background:rgba(221,161,58,0.08);
+  }
+  .binder-stamp{
+    margin-top:auto;
+    width:40px;height:40px;
+    border:2px solid var(--amber);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-8deg);
+    color:var(--amber);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:8px;
+    text-align:center;
+    line-height:1.1;
+    letter-spacing:0.03em;
+  }
+  .main{flex:1; min-width:0;}
+
+  @media (max-width:760px){
+    .binder{
+      width:100%;
+      height:auto;
+      position:sticky;
+      flex-direction:row;
+      padding:10px 14px;
+      gap:16px;
+      top:0;
+    }
+    .binder-logo{writing-mode:horizontal-tb; transform:none; margin:0; font-size:16px;}
+    .binder-tabs{flex-direction:row; overflow-x:auto; gap:2px;}
+    .binder-tab{writing-mode:horizontal-tb; transform:none; padding:8px 10px; border-left:none; border-bottom:2px solid transparent; white-space:nowrap;}
+    .binder-tab:hover,.binder-tab.active{border-left-color:transparent; border-bottom-color:var(--amber);}
+    .binder-stamp{display:none;}
+    .shell{flex-direction:column;}
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    padding:96px 0 72px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    color:var(--steel);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:8px;height:8px;background:var(--amber);border-radius:50%; flex-shrink:0;}
+  .hero h1{font-size:clamp(2.4rem, 5vw, 4rem); line-height:1.02; max-width:14ch;}
+  .hero .role{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    margin-top:18px;
+    text-transform:uppercase;
+  }
+  .hero p.lede{max-width:52ch; margin-top:22px; font-size:17px; color:var(--ink-soft);}
+  .hero-actions{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    letter-spacing:0.04em;
+    padding:14px 24px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--steel); color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 6px 0 var(--steel-deep);}
+  .btn-ghost{border:1px solid var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
+
+  .ledger-card{
+    margin-top:56px;
+    background:var(--card);
+    border:1px solid var(--line);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+  }
+  .ledger-cell{
+    padding:18px 20px;
+    border-right:1px solid var(--line);
+  }
+  .ledger-cell:last-child{border-right:none;}
+  .ledger-cell .lbl{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:var(--ink-soft); text-transform:uppercase; display:block; margin-bottom:6px;}
+  .ledger-cell .val{font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:500;}
+  .status-dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:#3E7D52; margin-right:6px;}
+  @media (max-width:700px){ .ledger-card{grid-template-columns:1fr 1fr;} .ledger-cell{border-bottom:1px solid var(--line);} }
+
+  /* ===== Section framing ===== */
+  section{padding:76px 0; border-bottom:1px solid var(--line);}
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:40px; flex-wrap:wrap;}
+  .section-num{font-family:'IBM Plex Mono',monospace; color:var(--amber); font-size:14px; letter-spacing:0.06em;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);}
+
+  /* ===== About / skills ===== */
+  .about-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:56px;}
+  .about-grid p{color:var(--ink-soft); margin-bottom:16px; max-width:56ch;}
+  .skill-log{list-style:none; border-top:1px solid var(--line);}
+  .skill-log li{
+    display:flex; justify-content:space-between; gap:12px;
+    padding:12px 0; border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .skill-log li .n{font-family:'IBM Plex Mono',monospace; color:var(--ink-soft); font-size:12px;}
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr; gap:32px;} }
+
+  /* ===== Packages ===== */
+  .pkg-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .pkg{background:var(--card); padding:32px 26px; display:flex; flex-direction:column;}
+  .pkg.featured{background:var(--steel-deep); color:var(--paper);}
+  .pkg.featured .pkg-desc, .pkg.featured .pkg-includes li{color:rgba(241,243,239,0.8);}
+  .pkg.featured .pkg-includes li::before{color:var(--amber);}
+  .pkg-tag{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel);}
+  .pkg.featured .pkg-tag{color:var(--amber);}
+  .pkg h3{font-size:1.4rem; margin-top:10px;}
+  .pkg-price{font-family:'IBM Plex Mono',monospace; font-size:2rem; font-weight:600; margin-top:16px;}
+  .pkg-price span{font-size:0.9rem; font-weight:400; color:var(--ink-soft);}
+  .pkg.featured .pkg-price span{color:rgba(241,243,239,0.7);}
+  .pkg-desc{font-size:13.5px; color:var(--ink-soft); margin-top:8px; min-height:38px;}
+  .pkg-includes{list-style:none; margin-top:22px; flex:1;}
+  .pkg-includes li{font-size:13.5px; padding:7px 0; border-top:1px solid var(--line); position:relative; padding-left:18px;}
+  .pkg.featured .pkg-includes li{border-top:1px solid rgba(241,243,239,0.15);}
+  .pkg-includes li::before{content:"—"; position:absolute; left:0; color:var(--steel);}
+  .pkg-cta{
+    margin-top:24px; text-align:center; padding:12px; font-family:'IBM Plex Mono',monospace; font-size:12.5px;
+    border:1px solid var(--ink); text-decoration:none; letter-spacing:0.04em;
+  }
+  .pkg.featured .pkg-cta{border-color:var(--amber); color:var(--amber);}
+  .pkg-cta:hover{background:var(--ink); color:var(--paper);}
+  .pkg.featured .pkg-cta:hover{background:var(--amber); color:var(--steel-deep);}
+  @media (max-width:860px){ .pkg-grid{grid-template-columns:1fr;} }
+  .pkg-note{margin-top:22px; font-size:13px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace;}
+
+  /* ===== Experience snapshot ===== */
+  .exp-log{border-top:1px solid var(--line);}
+  .exp-row{display:grid; grid-template-columns:140px 1fr 1fr; gap:20px; padding:20px 0; border-bottom:1px solid var(--line);}
+  .exp-row .date{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--steel);}
+  .exp-row .role{font-weight:600;}
+  .exp-row .org{font-size:13.5px; color:var(--ink-soft);}
+  .exp-row .note{font-size:13.5px; color:var(--ink-soft);}
+  @media (max-width:700px){ .exp-row{grid-template-columns:1fr; gap:4px;} }
+
+  /* ===== Sample works ===== */
+  .sample-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .sample-card{background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column;}
+  .sample-head{padding:16px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .sample-tag{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel);}
+  .sample-exhibit{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft);}
+  .sample-doc{
+    padding:20px; font-family:'IBM Plex Mono',monospace; font-size:12px; line-height:1.65;
+    color:var(--ink-soft); background:repeating-linear-gradient(var(--card),var(--card) 27px, var(--line) 28px);
+    flex:1;
+  }
+  .sample-doc strong{color:var(--ink); font-weight:600;}
+  .sample-doc .row{display:flex; justify-content:space-between; gap:10px;}
+  .sample-caption{padding:14px 20px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink-soft);}
+  @media (max-width:900px){ .sample-grid{grid-template-columns:1fr;} }
+  .sample-note{margin-top:22px; font-size:13px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace;}
+
+  /* ===== Booking ===== */
+  .book-grid{display:grid; grid-template-columns:1fr 1.3fr; gap:48px;}
+  .book-info h3{font-size:1.3rem; margin-bottom:14px;}
+  .book-info p{color:var(--ink-soft); font-size:14.5px; margin-bottom:14px;}
+  .book-info .contact-line{font-family:'IBM Plex Mono',monospace; font-size:13.5px; margin-top:24px; padding-top:20px; border-top:1px solid var(--line);}
+  .book-info .contact-line div{margin-bottom:8px;}
+
+  form{background:var(--card); border:1px solid var(--line); padding:32px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1/-1;}
+  label{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft);}
+  input, select, textarea{
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:14.5px;
+    padding:11px 12px;
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:var(--radius);
+    color:var(--ink);
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:2px solid var(--steel);
+    outline-offset:1px;
+  }
+  textarea{resize:vertical; min-height:80px;}
+  .submit-btn{
+    width:100%; margin-top:6px; background:var(--steel); color:#fff; border:none;
+    font-family:'IBM Plex Mono',monospace; font-size:14px; letter-spacing:0.04em;
+    padding:15px; border-radius:var(--radius); cursor:pointer; transition:background .15s ease;
+  }
+  .submit-btn:hover{background:var(--steel-deep);}
+  .form-note{font-size:12px; color:var(--ink-soft); margin-top:12px; font-family:'IBM Plex Mono',monospace;}
+  @media (max-width:860px){ .book-grid{grid-template-columns:1fr;} .form-row{grid-template-columns:1fr;} }
+
+  footer{padding:36px 0; text-align:center;}
+  footer p{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <nav class="binder" aria-label="Section navigation">
+    <div class="binder-logo">CAV</div>
+    <div class="binder-tabs">
+      <a class="binder-tab active" href="#about">01 · ABOUT</a>
+      <a class="binder-tab" href="#packages">02 · SERVICES</a>
+      <a class="binder-tab" href="#experience">03 · RECORD</a>
+      <a class="binder-tab" href="#samples">04 · SAMPLES</a>
+      <a class="binder-tab" href="#book">05 · BOOK</a>
+    </div>
+    <div class="binder-stamp">AVAIL<br>NOW</div>
+  </nav>
+
+  <div class="main">
+
+    <header class="hero wrap">
+      <div class="eyebrow">LOG NO. 001 — INTAKE CURRENTLY OPEN</div>
+      <h1>Clarish Adlawan<br>Villarin</h1>
+      <div class="role">General · Executive · Construction Virtual Assistant</div>
+      <p class="lede">A registrar's precision and a safety officer's discipline, now working your inbox, calendar, and compliance files. Organized documentation, clear communication, and nothing falls through the cracks.</p>
+      <div class="hero-actions">
+        <a href="https://calendly.com/adlawanclarish102/discoverycall" target="_blank" rel="noopener" class="btn btn-primary">Book an interview slot →</a>
+        <a href="#packages" class="btn btn-ghost">View service packages</a>
+      </div>
+
+      <div class="ledger-card">
+        <div class="ledger-cell">
+          <span class="lbl">Status</span>
+          <span class="val"><span class="status-dot"></span>Available</span>
+        </div>
+        <div class="ledger-cell">
+          <span class="lbl">Based in</span>
+          <span class="val">Cebu, PH (GMT+8)</span>
+        </div>
+        <div class="ledger-cell">
+          <span class="lbl">Response time</span>
+          <span class="val">&lt; 24 hours</span>
+        </div>
+        <div class="ledger-cell">
+          <span class="lbl">Rate from</span>
+          <span class="val">$8 / hr</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="wrap">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>About the file</h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>Before virtual assistance, this was a College Registrar managing student records and enrollment under confidentiality requirements, and a Safety Officer maintaining audit-ready compliance documentation across active construction and manufacturing sites.</p>
+          <p>That background carries over directly: calendars that don't double-book, inboxes that get answered, and reports that hold up when someone checks them later. Comfortable working independently, across time zones, with minimal hand-holding.</p>
+          <p>Licensed Professional Teacher (LPT) — Bachelor in Secondary Education, Major in English, Professional Academy of the Philippines.</p>
+        </div>
+        <ul class="skill-log">
+          <li><span>Calendar & schedule management</span><span class="n">SKL·01</span></li>
+          <li><span>Email & stakeholder communication</span><span class="n">SKL·02</span></li>
+          <li><span>Data entry & records management</span><span class="n">SKL·03</span></li>
+          <li><span>Compliance & incident reporting</span><span class="n">SKL·04</span></li>
+          <li><span>Document prep & filing systems</span><span class="n">SKL·05</span></li>
+          <li><span>Construction site coordination support</span><span class="n">SKL·06</span></li>
+          <li><span>MS Office & Google Workspace</span><span class="n">SKL·07</span></li>
+          <li><span>Canva presentation & content design</span><span class="n">SKL·08</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="packages" class="wrap">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>Service packages</h2>
+      </div>
+      <div class="pkg-grid">
+        <div class="pkg">
+          <span class="pkg-tag">Part-time · 20 hrs/wk</span>
+          <h3>Essential Admin</h3>
+          <div class="pkg-price">$640<span>/month</span></div>
+          <p class="pkg-desc">For founders and small teams who need the inbox and calendar under control, reliably.</p>
+          <ul class="pkg-includes">
+            <li>Email management & correspondence</li>
+            <li>Calendar & appointment scheduling</li>
+            <li>Data entry & spreadsheet upkeep</li>
+            <li>Digital filing & document organization</li>
+            <li>Weekly status summary</li>
+          </ul>
+          <a href="#book" class="pkg-cta">Book interview for this package</a>
+        </div>
+
+        <div class="pkg featured">
+          <span class="pkg-tag">Full-time · 40 hrs/wk</span>
+          <h3>Executive &amp; Operations</h3>
+          <div class="pkg-price">$1,120<span>/month</span></div>
+          <p class="pkg-desc">Full administrative and operational backbone for a growing business or busy executive.</p>
+          <ul class="pkg-includes">
+            <li>Everything in Essential Admin</li>
+            <li>Report writing & documentation</li>
+            <li>Client / partner coordination</li>
+            <li>CRM & productivity tool upkeep</li>
+            <li>Presentation & document design (Canva)</li>
+            <li>Task & deadline follow-up tracking</li>
+          </ul>
+          <a href="#book" class="pkg-cta">Book interview for this package</a>
+        </div>
+
+        <div class="pkg">
+          <span class="pkg-tag">Full-time · specialized</span>
+          <h3>Construction &amp; Compliance</h3>
+          <div class="pkg-price">$1,360<span>/month</span></div>
+          <p class="pkg-desc">For contractors and site-based businesses needing audit-ready documentation support.</p>
+          <ul class="pkg-includes">
+            <li>Everything in Executive &amp; Operations</li>
+            <li>Safety & compliance documentation</li>
+            <li>Incident & inspection report prep</li>
+            <li>Permit & vendor submission tracking</li>
+            <li>Toolbox talk & training schedule coordination</li>
+          </ul>
+          <a href="#book" class="pkg-cta">Book interview for this package</a>
+        </div>
+      </div>
+      <p class="pkg-note">— Hourly rate also available at $8–9/hr for project-based or trial work. All packages negotiable based on scope.</p>
+    </section>
+
+    <section id="experience" class="wrap">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>Record on file</h2>
+      </div>
+      <div class="exp-log">
+        <div class="exp-row">
+          <span class="date">SEPT 2025 – FEB 2026</span>
+          <span class="role">Safety Officer <span class="org">(Project-Based)</span></span>
+          <span class="note">Global Machinery Industrial Solutions Corp. — site compliance, inspections, documentation</span>
+        </div>
+        <div class="exp-row">
+          <span class="date">2025 (3 MOS)</span>
+          <span class="role">Safety Officer <span class="org">(Reliever)</span></span>
+          <span class="note">ISO-Certified Rebar Manufacturing Co. — ISO-compliant documentation, floor audits</span>
+        </div>
+        <div class="exp-row">
+          <span class="date">JAN 2024 – AUG 2024</span>
+          <span class="role">College Registrar <span class="org">(Reliever)</span></span>
+          <span class="note">Rizwoods Colleges, Inc. — records, enrollment, front-desk & email correspondence</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="samples" class="wrap">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>Sample works</h2>
+      </div>
+      <div class="sample-grid">
+
+        <div class="sample-card">
+          <div class="sample-head">
+            <span class="sample-tag">Essential Admin</span>
+            <span class="sample-exhibit">EXHIBIT A</span>
+          </div>
+          <div class="sample-doc">
+            <strong>WEEKLY STATUS SUMMARY</strong><br>
+            Week of Mar 10–14<br><br>
+            <div class="row"><span>Inbox handled</span><span>47 emails</span></div>
+            <div class="row"><span>Response time (avg)</span><span>3.2 hrs</span></div>
+            <div class="row"><span>Meetings scheduled</span><span>6</span></div>
+            <div class="row"><span>Follow-ups sent</span><span>9</span></div>
+            <div class="row"><span>Files organized</span><span>Client Drive ✓</span></div>
+            <br>
+            Flagged for review: 2 invoices pending client sign-off, calendar conflict on 3/18 resolved by moving 2pm call.
+          </div>
+          <div class="sample-caption">A mock weekly report format — shows how inbox, calendar, and task activity are tracked and summarized for the client.</div>
+        </div>
+
+        <div class="sample-card">
+          <div class="sample-head">
+            <span class="sample-tag">Executive & Operations</span>
+            <span class="sample-exhibit">EXHIBIT B</span>
+          </div>
+          <div class="sample-doc">
+            <strong>OPS COORDINATION LOG</strong><br>
+            Project: Client Onboarding Q2<br><br>
+            <div class="row"><span>Vendor contracts tracked</span><span>4</span></div>
+            <div class="row"><span>CRM records updated</span><span>112</span></div>
+            <div class="row"><span>Partner check-ins</span><span>3 completed</span></div>
+            <div class="row"><span>Deck prepared</span><span>Q2 Review (Canva)</span></div>
+            <br>
+            Status: On track. Next milestone — partner sync scheduled 3/22, deliverables confirmed with 2 vendors, 1 pending response (follow-up sent).
+          </div>
+          <div class="sample-caption">A mock operations log — shows how multi-stakeholder coordination and deadlines are tracked for a growing team.</div>
+        </div>
+
+        <div class="sample-card">
+          <div class="sample-head">
+            <span class="sample-tag">Construction & Compliance</span>
+            <span class="sample-exhibit">EXHIBIT C</span>
+          </div>
+          <div class="sample-doc">
+            <strong>TOOLBOX TALK & INSPECTION RECORD</strong><br>
+            Site: Block 4 — Rebar Yard<br><br>
+            <div class="row"><span>Toolbox talks logged</span><span>5 this week</span></div>
+            <div class="row"><span>Site inspections</span><span>2 conducted</span></div>
+            <div class="row"><span>Incidents reported</span><span>0</span></div>
+            <div class="row"><span>Permits tracked</span><span>3 (1 renewal due 3/30)</span></div>
+            <br>
+            Corrective action noted: PPE compliance reinforced at south entrance; follow-up inspection scheduled.
+          </div>
+          <div class="sample-caption">A mock compliance record — reflects the documentation format used in Clarish's actual Safety Officer role.</div>
+        </div>
+
+      </div>
+      <p class="sample-note">— These are illustrative samples showing document formats and reporting style, not records from a specific employer or client.</p>
+    </section>
+
+    <section id="book" class="wrap">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2>Book an interview</h2>
+      </div>
+      <div class="book-grid">
+        <div class="book-info">
+          <h3>Request a slot</h3>
+          <p>Prefer instant scheduling? Pick an open slot directly on Calendly — no email back-and-forth.</p>
+          <a href="https://calendly.com/adlawanclarish102/discoverycall" target="_blank" rel="noopener" class="btn btn-primary" style="margin-bottom:22px;">Schedule on Calendly →</a>
+          <p>Or fill in the form and it will open a pre-filled email to send directly instead — no account needed. A confirmed time will be sent back within 24 hours.</p>
+          <p>Available Monday–Saturday, flexible across US, AU, and UK time zones on request.</p>
+          <div class="contact-line">
+            <div>📧 adlawanclarish102@gmail.com</div>
+            <div>📱 0961-867-8348</div>
+            <div>🔗 linkedin.com/in/clarish-adlawan</div>
+          </div>
+        </div>
+
+        <form id="bookingForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" required>
+            </div>
+            <div class="field">
+              <label for="company">Company (optional)</label>
+              <input type="text" id="company">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" required>
+            </div>
+            <div class="field">
+              <label for="package">Package of interest</label>
+              <select id="package">
+                <option>Essential Admin — $640/mo</option>
+                <option>Executive & Operations — $1,120/mo</option>
+                <option>Construction & Compliance — $1,360/mo</option>
+                <option>Hourly / project-based</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="date">Preferred date</label>
+              <input type="date" id="date" required>
+            </div>
+            <div class="field">
+              <label for="time">Preferred time</label>
+              <input type="time" id="time" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field full">
+              <label for="timezone">Your time zone</label>
+              <input type="text" id="timezone" placeholder="e.g. EST, GMT, AEDT">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field full">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" placeholder="Anything helpful to know ahead of the interview"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">Send interview request →</button>
+          <p class="form-note">Opens your email app with the request pre-filled to adlawanclarish102@gmail.com</p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="wrap">
+      <p>© 2026 Clarish Adlawan Villarin — Virtual Assistant Services. Cebu, Philippines.</p>
+    </footer>
+
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.binder-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.binder-tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const company = document.getElementById('company').value;
+    const email = document.getElementById('email').value;
+    const pkg = document.getElementById('package').value;
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const tz = document.getElementById('timezone').value;
+    const notes = document.getElementById('notes').value;
+
+    const subject = encodeURIComponent(`Interview Request — ${name}`);
+    const body = encodeURIComponent(
+`Hi Clarish,
+
+I'd like to schedule an interview.
+
+Name: ${name}
+Company: ${company || 'N/A'}
+Email: ${email}
+Package of interest: ${pkg}
+Preferred date: ${date}
+Preferred time: ${time}
+Time zone: ${tz || 'N/A'}
+
+Notes:
+${notes || 'N/A'}
+`);
+    window.location.href = `mailto:adlawanclarish102@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
+
+</body>
+</html>
